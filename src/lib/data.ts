@@ -53,6 +53,21 @@ export const chromatoTechUsed: ProjectTechCategory[] = [
   }
 ];
 
+export const chromatoCropCareTechUsed: ProjectTechCategory[] = [
+  {
+    title: "Frontend & UI",
+    items: ["Vanilla HTML5", "CSS3", "JavaScript (ES6+)", "Responsive Design", "WebP / Video Optimisation"]
+  },
+  {
+    title: "Architecture & Delivery",
+    items: ["Static Site", "Vercel", "Multi-language (EN / HI / MR)", "Semantic SEO", "Performance Optimisation"]
+  },
+  {
+    title: "Features Engineered",
+    items: ["Guided Product Finder", "WhatsApp Enquiry Flow", "11-Product Catalog", "Agronomic Resource Centre", "Contact & Enquiry Forms"]
+  }
+];
+
 export const threadsAppTechUsed: ProjectTechCategory[] = [
   {
     title: "Frontend",
@@ -103,6 +118,20 @@ export const projects: Project[] = [
       ],
       snippet: `<!--\nWebsite Development & Maintenance\nDeveloper: Aman Naryal\n-->`
     }
+  },
+  {
+    title: "Chromato Crop Care",
+    subtitle: "Full-Stack AgriTech Brand Website — Built from Scratch",
+    badge: "Built & Launched",
+    year: "Live",
+    summary: [
+      "Designed and built the complete brand website for Chromato Crop Care — the agricultural division of Chromato Scientific Pvt. Ltd. — from zero to production launch.",
+      "Engineered a cinematic, science-forward platform featuring 11-product catalog, guided crop-stage product finder, multi-language support (EN/HI/MR), WhatsApp enquiry flows, and an agronomic resource centre for Indian farmers.",
+      "Delivered with sub-2s load, Vercel edge deployment, full mobile responsiveness, and semantic SEO across Maharashtra & India markets."
+    ],
+    techUsed: chromatoCropCareTechUsed,
+    category: "enterprise",
+    liveUrl: "https://www.chromatocropcare.com/"
   },
   {
     title: "ThreadsApp",

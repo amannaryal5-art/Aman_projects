@@ -1,5 +1,5 @@
 import type { ProjectTechCategory } from "@/lib/data";
-import { chromatoTechUsed, crieTechUsed, developer, threadsAppTechUsed } from "@/lib/data";
+import { chromatoTechUsed, chromatoCropCareTechUsed, crieTechUsed, developer, threadsAppTechUsed } from "@/lib/data";
 
 export const resumeProfile = {
   name: developer.name,
@@ -158,6 +158,19 @@ export const projects: ResumeProject[] = [
     techUsed: chromatoTechUsed,
     liveUrl: "https://chromatoscientific.com/",
     verificationNote: "Official Development & Maintenance credit in live source code (Developer: Aman Naryal)"
+  },
+  {
+    title: "Chromato Crop Care",
+    subtitle: "Full-Stack AgriTech Brand Website — Built from Scratch",
+    badge: "Built & Launched",
+    summary: [
+      "Designed and built the entire brand website for Chromato Crop Care — agricultural division of Chromato Scientific Pvt. Ltd. — from scratch to production launch.",
+      "Engineered a cinematic, science-forward platform with 11-product catalog, guided crop-stage product finder (Cotton, Soybean, Sugarcane & 7 more), WhatsApp enquiry flows, and agronomic resource centre.",
+      "Implemented multi-language support (English, Hindi, Marathi) for Maharashtra & India-wide reach, targeting farmers, dealers, and agribusinesses.",
+      "Delivered full mobile responsiveness, Vercel edge deployment, semantic SEO, and sub-2s page load with field-validated formulation data for 30+ crops."
+    ],
+    techUsed: chromatoCropCareTechUsed,
+    liveUrl: "https://www.chromatocropcare.com/"
   },
   {
     title: "ThreadsApp",

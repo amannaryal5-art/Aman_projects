@@ -9,6 +9,7 @@ import {
   ExternalLink,
   FlaskConical,
   Github,
+  Leaf,
   ShieldAlert,
   ShieldCheck,
   ShoppingBag,
@@ -117,12 +118,13 @@ function ModernProjectCard({
   };
 
   // Distinct Icon and Accent Color per project
-  const isChromato = project.title.toLowerCase().includes("chromato");
+  const isChromato = project.title === "Chromato Scientific";
+  const isCropCare = project.title === "Chromato Crop Care";
   const isThreads = project.title.toLowerCase().includes("threads");
   const isCrie = project.title.toLowerCase().includes("crie");
 
-  const IconComponent = isChromato ? FlaskConical : isThreads ? ShoppingBag : ShieldAlert;
-  const accentColor = isChromato ? "#B6FF2E" : isThreads ? "#38BDF8" : "#34D399";
+  const IconComponent = isChromato ? FlaskConical : isCropCare ? Leaf : isThreads ? ShoppingBag : ShieldAlert;
+  const accentColor = isChromato ? "#B6FF2E" : isCropCare ? "#4ADE80" : isThreads ? "#38BDF8" : "#34D399";
 
   // Flatten top 5-6 tech items for clean pills
   const techPills = project.techUsed
@@ -156,7 +158,7 @@ function ModernProjectCard({
         <div className="flex items-center justify-between gap-2">
           {/* Status pill */}
           <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-graphite-950/70 px-2.5 py-1 font-mono text-[11px] text-graphite-300">
-            {isChromato ? (
+            {(isChromato || isCropCare) ? (
               <span className="relative flex h-2 w-2">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-spark opacity-75" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-spark" />
