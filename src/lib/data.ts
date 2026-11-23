@@ -177,6 +177,18 @@ export type ExperienceEntry = {
 
 export const experienceEntries: ExperienceEntry[] = [
   {
+    period: "Sep 2026 - Present",
+    company: "Chromato Scientific Pvt. Ltd.",
+    role: "Digital Marketing",
+    location: "Thane West, Maharashtra, India",
+    badge: "Current",
+    badgeTone: "accent",
+    tags: ["Digital Marketing", "Social Media", "Brand Strategy", "Content Marketing", "SEO"],
+    detail:
+      "Holding a permanent position in the Marketing & Social Media Department at Chromato Scientific Pvt. Ltd. — a pharmaceutical-grade reference standards manufacturer. Driving digital brand presence, social media strategy, and marketing communications for both Chromato Scientific and its agricultural division, Chromato Crop Care.",
+    current: true
+  },
+  {
     period: "Feb 2026 - May 2026",
     company: "CognexiaAI LLP",
     role: "Trainee Engineer",
