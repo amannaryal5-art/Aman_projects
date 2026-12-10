@@ -28,12 +28,12 @@ export type ResumeExperience = {
 export const experience: ResumeExperience[] = [
   {
     company: "Chromato Scientific Pvt. Ltd.",
-    role: "Digital Marketing",
+    role: "Digital Marketing Manager",
     period: "Sep 2026 - Present",
     location: "Thane West, Maharashtra, India",
     tags: ["Digital Marketing", "Social Media", "Brand Strategy", "Content Marketing", "SEO"],
     description:
-      "Holding a permanent position in the Marketing & Social Media Department. Driving digital brand presence, social media strategy, and marketing communications for Chromato Scientific and its agricultural division, Chromato Crop Care — covering both B2B pharmaceutical and agri-input markets."
+      "Leading digital marketing and brand strategy in a permanent role within the Marketing & Social Media Department. Spearheading digital brand presence, multi-channel social media campaigns, SEO, and marketing communications for Chromato Scientific and its agricultural division, Chromato Crop Care — serving both B2B pharmaceutical and agri-input markets."
   },
   {
     company: "CognexiaAI LLP",
