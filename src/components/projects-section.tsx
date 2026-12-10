@@ -1,7 +1,16 @@
 "use client";
 
+import { useState } from "react";
 import { motion } from "framer-motion";
 import { projects, type Project } from "@/lib/data";
+
+type ProjectTab = "all" | "enterprise" | "fullstack";
+
+const tabs: { id: ProjectTab; label: string }[] = [
+  { id: "all", label: "All Work" },
+  { id: "enterprise", label: "Enterprise & Client" },
+  { id: "fullstack", label: "Full-Stack & AI" },
+];
 
 function ProjectGrid({ items }: { items: Project[] }) {
   return (
@@ -14,9 +23,8 @@ function ProjectGrid({ items }: { items: Project[] }) {
           <motion.article
             key={project.title}
             initial={{ opacity: 0, y: 18 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.5, delay: index * 0.06 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4, delay: index * 0.05 }}
             className="flex flex-col justify-between border-t border-ink/20 pt-6"
           >
             <div>
@@ -57,16 +65,16 @@ function ProjectGrid({ items }: { items: Project[] }) {
 }
 
 export function ProjectsSection() {
-  const enterpriseProjects = projects.filter(
-    (project) => project.category === "enterprise"
-  );
-  const fullstackProjects = projects.filter(
-    (project) => project.category === "fullstack"
-  );
+  const [activeTab, setActiveTab] = useState<ProjectTab>("all");
+
+  const filteredProjects =
+    activeTab === "all"
+      ? projects
+      : projects.filter((project) => project.category === activeTab);
 
   return (
     <section id="projects" className="bg-ochre text-ink py-20 md:py-28">
-      <div className="mx-auto max-w-6xl px-6 md:px-10 space-y-16">
+      <div className="mx-auto max-w-6xl px-6 md:px-10 space-y-12">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -83,25 +91,34 @@ export function ProjectsSection() {
           </p>
         </motion.div>
 
-        {/* Enterprise & Client Platforms */}
-        <div className="space-y-8">
-          <div className="border-b border-ink/20 pb-3">
-            <h3 className="font-serif text-2xl sm:text-3xl font-normal text-ink">
-              Enterprise &amp; Client Platforms
-            </h3>
-          </div>
-          <ProjectGrid items={enterpriseProjects} />
+        {/* Editorial Tabs */}
+        <div
+          role="tablist"
+          aria-label="Filter projects by category"
+          className="flex flex-wrap items-center gap-3 border-b border-ink/20 pb-5"
+        >
+          {tabs.map((tab) => {
+            const isActive = activeTab === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                onClick={() => setActiveTab(tab.id)}
+                className={`rounded-full px-6 py-2 text-sm font-semibold transition-all ${
+                  isActive
+                    ? "bg-ink text-cream"
+                    : "border border-ink/25 text-ink/80 hover:border-ink hover:text-ink"
+                }`}
+              >
+                {tab.label}
+              </button>
+            );
+          })}
         </div>
 
-        {/* Full-Stack & AI Products */}
-        <div className="space-y-8">
-          <div className="border-b border-ink/20 pb-3">
-            <h3 className="font-serif text-2xl sm:text-3xl font-normal text-ink">
-              Full-Stack &amp; AI Products
-            </h3>
-          </div>
-          <ProjectGrid items={fullstackProjects} />
-        </div>
+        <ProjectGrid items={filteredProjects} />
       </div>
     </section>
   );

@@ -57,7 +57,10 @@ export function ExperienceSection() {
     (entry) => entry.badge !== "Education" && entry.badge !== "Certification"
   );
   const educationEntries = experienceEntries.filter(
-    (entry) => entry.badge === "Education" || entry.badge === "Certification"
+    (entry) => entry.badge === "Education"
+  );
+  const certificationEntries = experienceEntries.filter(
+    (entry) => entry.badge === "Certification"
   );
 
   return (
@@ -73,7 +76,7 @@ export function ExperienceSection() {
           transition={{ duration: 0.6 }}
         >
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-ochre mb-3">
-            Career &amp; Education
+            Career &amp; Credentials
           </p>
           <h2 className="font-serif text-4xl sm:text-5xl font-normal tracking-tight text-cream">
             Experience
@@ -90,14 +93,24 @@ export function ExperienceSection() {
           <ExperienceList items={workEntries} />
         </div>
 
-        {/* Education & Certifications */}
+        {/* Education */}
         <div className="space-y-8">
           <div className="border-b border-cream/15 pb-3">
             <h3 className="font-serif text-2xl sm:text-3xl font-normal text-cream">
-              Education &amp; Certifications
+              Education
             </h3>
           </div>
           <ExperienceList items={educationEntries} />
+        </div>
+
+        {/* Certifications */}
+        <div className="space-y-8">
+          <div className="border-b border-cream/15 pb-3">
+            <h3 className="font-serif text-2xl sm:text-3xl font-normal text-cream">
+              Certifications
+            </h3>
+          </div>
+          <ExperienceList items={certificationEntries} />
         </div>
       </div>
     </section>
