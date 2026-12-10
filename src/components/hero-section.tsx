@@ -1,102 +1,61 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowRight, Download, Github } from "lucide-react";
-import { developer } from "@/lib/data";
-import { AnimatedPortrait } from "@/components/AnimatedPortrait";
+import { ArrowRight } from "lucide-react";
 
 export function HeroSection() {
   return (
-    <section id="top" className="section-shell relative pt-20 md:pt-24 pb-4">
-      <div className="hero-panel">
-        <div className="hero-orb hero-orb-left" />
-        <div className="hero-orb hero-orb-right" />
+    <section
+      id="top"
+      className="relative min-h-[92vh] flex items-center overflow-hidden bg-gradient-to-br from-[#2B1F16] via-[#1A130E] to-[#0B0908] pt-28 pb-20"
+    >
+      {/* Subtle vintage radial warmth */}
+      <div
+        className="pointer-events-none absolute inset-0 opacity-40"
+        style={{
+          background:
+            "radial-gradient(circle at 75% 30%, rgba(200, 131, 59, 0.22), transparent 55%), radial-gradient(circle at 20% 80%, rgba(247, 250, 212, 0.08), transparent 50%)",
+        }}
+      />
 
-        <div className="hero-layout">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, ease: "easeOut" }}
-            className="hero-copy"
-          >
-            <div className="availability-pill">
-              <span className="availability-dot" />
-              Available for opportunities
-            </div>
+      <div className="relative z-10 mx-auto w-full max-w-6xl px-6 md:px-10">
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, ease: "easeOut" }}
+          className="max-w-3xl"
+        >
+          <p className="mb-5 font-mono text-xs uppercase tracking-[0.2em] text-ochre">
+            Full Stack Developer &bull; Digital Marketing Manager
+          </p>
 
-            {/* Mobile Animated Portrait */}
-            <div className="lg:hidden my-4 flex items-center justify-center">
-              <AnimatedPortrait size="md" />
-            </div>
+          <h1 className="font-serif text-5xl sm:text-6xl md:text-7xl lg:text-[5.25rem] font-normal leading-[1.03] tracking-tight text-cream">
+            Hi,
+            <br />
+            I&apos;m Aman Naryal.
+          </h1>
 
-            <h1 className="hero-title">
-              Hi, I&apos;m
-              <span className="hero-gradient-text block">Aman Naryal</span>
-            </h1>
+          <p className="mt-6 max-w-xl text-base sm:text-lg leading-relaxed text-cream/80 font-sans">
+            Crafting scalable web products, brand strategy, and digital
+            experiences that work harder than your morning coffee.
+          </p>
 
-            <p className="hero-kicker">
-              {"// Full Stack Developer"}
-            </p>
-
-            <p className="hero-description">
-              Software Developer building API-driven web products, modern frontend experiences,
-              and practical backend systems. Based in Thane, Maharashtra, India.
-            </p>
-
-            <div className="hero-actions">
-              <a href="#contact" className="button-primary">
-                Contact Me
-                <ArrowRight className="h-4 w-4" />
-              </a>
-              <a href="#projects" className="button-secondary">
-                View Projects
-              </a>
-              <a href="/resume.pdf" target="_blank" rel="noreferrer" className="button-secondary">
-                <Download className="h-4 w-4" />
-                Resume
-              </a>
-            </div>
-
-            <div className="hero-meta">
-              <div className="info-pill">{developer.availability}</div>
-              <div className="info-pill">{developer.location}</div>
-              <a href={developer.github} target="_blank" rel="noreferrer" className="info-pill">
-                <Github className="h-4 w-4" />
-                GitHub
-              </a>
-            </div>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.55, delay: 0.1, ease: "easeOut" }}
-            className="hero-visual"
-          >
-            <div className="hero-visual-card p-5 flex flex-col items-center">
-              {/* Grand Animated Portrait */}
-              <div className="py-2.5">
-                <AnimatedPortrait size="lg" />
-              </div>
-
-              {/* Code window */}
-              <div className="code-window w-full mt-3">
-                <div className="code-window-bar">
-                  <span className="code-dot bg-[#ff5d77]" />
-                  <span className="code-dot bg-[#ffcf5a]" />
-                  <span className="code-dot bg-[#29d391]" />
-                </div>
-                <pre className="code-snippet !py-2.5 !px-3 !text-[12px] leading-relaxed">
-{`const stack = {
-  frontend: ["Next.js", "React", "TypeScript"],
-  backend: ["Node.js", "NestJS", "FastAPI"],
-  focus: "Scalable products with polished UI"
-};`}
-                </pre>
-              </div>
-            </div>
-          </motion.div>
-        </div>
+          <div className="mt-10 flex flex-wrap items-center gap-4">
+            <a
+              href="#skills"
+              className="inline-flex items-center gap-2 rounded-full bg-cream px-8 py-3.5 text-sm font-semibold text-ink transition-all hover:bg-ochre hover:text-ink"
+            >
+              Explore my work
+              <ArrowRight className="h-4 w-4" />
+            </a>
+            <a
+              href="#contact"
+              className="inline-flex items-center rounded-full border border-cream/30 px-7 py-3.5 text-sm font-medium text-cream transition-all hover:border-cream hover:bg-cream/10"
+            >
+              Get in touch
+            </a>
+          </div>
+        </motion.div>
       </div>
     </section>
   );

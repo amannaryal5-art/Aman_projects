@@ -25,20 +25,37 @@ const config: Config = {
           deep: "#8DC91D",
           soft: "#D4FF85",
         },
-        hairline: "rgba(255, 255, 255, 0.08)",
+        hairline: "rgba(247, 250, 212, 0.14)",
         error: "#FF7A7A",
-        // Legacy semantic mappings mapped to exact graphite & spark palette
-        bg: "#23262F",
-        panel: "#2E323E",
-        "panel-soft": "#3B404F",
-        accent: "#B6FF2E",
-        text: "#F1F2F4",
-        muted: "#9499A8",
-        border: "rgba(255, 255, 255, 0.08)",
+        // Vintage-Modern Editorial Palette
+        cream: {
+          DEFAULT: "#F7FAD4",
+          soft: "#EEF1C4",
+          muted: "#D5D8B0",
+        },
+        ochre: {
+          DEFAULT: "#C8833B",
+          hover: "#D69148",
+          deep: "#A86927",
+        },
+        ink: {
+          DEFAULT: "#080808",
+          soft: "#141210",
+          espresso: "#241B15",
+        },
+        // Legacy semantic mappings
+        bg: "#080808",
+        panel: "#141210",
+        "panel-soft": "#241B15",
+        accent: "#C8833B",
+        text: "#F7FAD4",
+        muted: "#B8B5A1",
+        border: "rgba(247, 250, 212, 0.14)",
       },
       fontFamily: {
         sans: ["var(--font-dm-sans)", "sans-serif"],
-        display: ["var(--font-syne)", "sans-serif"],
+        serif: ["var(--font-playfair)", "Georgia", "serif"],
+        display: ["var(--font-playfair)", "Georgia", "serif"],
         mono: ["var(--font-ibm-plex-mono)", "monospace"],
       },
       maxWidth: {

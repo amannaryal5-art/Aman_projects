@@ -1,147 +1,95 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
+import { useState, useEffect } from "react";
+import Link from "next/link";
 import { Menu, X } from "lucide-react";
-import { useEffect, useState } from "react";
 
-const navItems = [
-  { label: "Home", href: "#top" },
-  { label: "About", href: "#about" },
-  { label: "Skills", href: "#skills" },
+const navLinks = [
+  { label: "Story", href: "#about" },
+  { label: "Capabilities", href: "#skills" },
   { label: "Experience", href: "#experience" },
-  { label: "Projects", href: "#projects" },
-  { label: "Education", href: "#education" },
-  { label: "Contact", href: "#contact" }
+  { label: "Work", href: "#projects" },
+  { label: "Contact", href: "#contact" },
 ];
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
-    let ticking = false;
-    const handleScroll = () => {
-      if (!ticking) {
-        requestAnimationFrame(() => {
-          setScrolled(window.scrollY > 18);
-          ticking = false;
-        });
-        ticking = true;
-      }
-    };
-
-    handleScroll();
-    window.addEventListener("scroll", handleScroll, { passive: true });
-
-    return () => window.removeEventListener("scroll", handleScroll);
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
-
-  useEffect(() => {
-    document.body.style.overflow = menuOpen ? "hidden" : "";
-
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [menuOpen]);
-
-  useEffect(() => {
-    const handleResize = () => {
-      if (window.innerWidth >= 768) {
-        setMenuOpen(false);
-      }
-    };
-
-    window.addEventListener("resize", handleResize, { passive: true });
-
-    return () => window.removeEventListener("resize", handleResize);
-  }, []);
-
-  const handleNavClick = () => {
-    setMenuOpen(false);
-  };
 
   return (
-    <motion.header
-      initial={false}
-      animate={{
-        borderColor: scrolled ? "rgba(182,255,46,0.15)" : "rgba(255,255,255,0.08)",
-        backgroundColor: scrolled ? "rgba(24,26,32,0.97)" : "rgba(24,26,32,0.92)"
-      }}
-      className="fixed inset-x-0 top-0 z-50 border-b"
+    <header
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        scrolled
+          ? "bg-ink/90 backdrop-blur-md border-b border-cream/10 py-3.5"
+          : "bg-transparent py-5"
+      }`}
     >
-      <div className="section-shell navbar-shell">
-        <a href="#top" className="navbar-brand">
-          Aman
-        </a>
+      <div className="mx-auto flex max-w-6xl items-center justify-between px-6 md:px-10">
+        <Link
+          href="#top"
+          className="font-serif text-xl md:text-2xl tracking-tight text-cream hover:text-ochre transition-colors"
+        >
+          Aman Naryal
+        </Link>
 
-        <nav className="navbar-links">
-          {navItems.map((item) => (
+        {/* Desktop Nav */}
+        <nav className="hidden md:flex items-center gap-8">
+          {navLinks.map((item) => (
             <a
               key={item.href}
               href={item.href}
-              className="navbar-link"
+              className="text-sm font-medium text-cream/75 hover:text-cream transition-colors"
             >
               {item.label}
             </a>
           ))}
+          <a
+            href="/resume"
+            className="rounded-full bg-cream px-5 py-2 text-xs font-semibold tracking-wide text-ink hover:bg-ochre hover:text-ink transition-colors"
+          >
+            Resume
+          </a>
         </nav>
 
+        {/* Mobile Toggle */}
         <button
           type="button"
-          className="navbar-toggle"
-          aria-expanded={menuOpen}
-          aria-controls="mobile-nav"
-          aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
-          onClick={() => setMenuOpen((current) => !current)}
+          onClick={() => setMobileOpen(!mobileOpen)}
+          className="md:hidden text-cream p-2"
+          aria-label="Toggle navigation"
         >
-          {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
       </div>
 
-      <AnimatePresence>
-        {scrolled ? (
-          <motion.div
-            key="nav-line"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="h-px w-full bg-[linear-gradient(90deg,transparent,rgba(182,255,46,0.2),transparent)]"
-          />
-        ) : null}
-      </AnimatePresence>
-
-      <AnimatePresence>
-        {menuOpen ? (
-          <motion.div
-            id="mobile-nav"
-            key="mobile-nav"
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.22, ease: "easeOut" }}
-            className="mobile-nav-wrap md:hidden"
+      {/* Mobile Menu */}
+      {mobileOpen && (
+        <div className="md:hidden bg-ink border-b border-cream/10 px-6 py-6 space-y-4">
+          {navLinks.map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              onClick={() => setMobileOpen(false)}
+              className="block text-base font-medium text-cream/85 hover:text-cream"
+            >
+              {item.label}
+            </a>
+          ))}
+          <a
+            href="/resume"
+            onClick={() => setMobileOpen(false)}
+            className="inline-block rounded-full bg-cream px-5 py-2.5 text-sm font-semibold text-ink"
           >
-            <button
-              type="button"
-              aria-label="Close navigation menu"
-              className="mobile-nav-backdrop"
-              onClick={() => setMenuOpen(false)}
-            />
-            <nav className="section-shell mobile-nav-panel">
-              {navItems.map((item) => (
-                <a
-                  key={item.href}
-                  href={item.href}
-                  className="mobile-nav-link"
-                  onClick={handleNavClick}
-                >
-                  {item.label}
-                </a>
-              ))}
-            </nav>
-          </motion.div>
-        ) : null}
-      </AnimatePresence>
-    </motion.header>
+            Resume
+          </a>
+        </div>
+      )}
+    </header>
   );
 }
